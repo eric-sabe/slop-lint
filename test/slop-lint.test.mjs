@@ -494,8 +494,11 @@ test("serious-writing skill: tracks this catalogue version and lints clean under
 });
 
 test("serious-writing skill: SKILL.md fits upload limits", () => {
-  // GitHub Copilot rejects skill instructions over 30,000 characters.
+  // Copilot rejects skill instructions over 30,000 characters, flattens code blocks into
+  // the surrounding text and escapes angle brackets, so SKILL.md uses neither.
   const skill = readFileSync("skills/serious-writing/SKILL.md", "utf8");
+  assert.ok(!skill.includes("```"), "SKILL.md has a code block; use a table or list");
+  assert.ok(!/[<>]/.test(skill), "SKILL.md has an angle bracket; use FILE, PROFILE or [placeholder]");
   assert.ok([...skill].length <= 30000, `SKILL.md is ${[...skill].length} characters; move detail into references/`);
   const desc = skill.match(/^description: "(.*)"$/m)[1];
   assert.ok(desc.length <= 1024, `description is ${desc.length} characters`);

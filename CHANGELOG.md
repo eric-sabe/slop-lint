@@ -8,7 +8,12 @@ version move together.
 
 ### Changed
 
-- serious-writing: SKILL.md is down from 36,543 to about 25,000 characters, under the 30,000-character limit GitHub Copilot sets for skill instructions. The test for each commandment, the facts-and-sources rules, the drafting procedure and the revision rules moved to `references/deliverables.md`, and SKILL.md keeps each commandment as a one-sentence rule. A test holds SKILL.md to 30,000 characters and its description to 1,024.
+- serious-writing: SKILL.md is down from 36,543 to about 25,000 characters, under the 30,000-character limit Copilot sets for skill instructions. The test for each commandment, the facts-and-sources rules, the drafting procedure and the revision rules moved to `references/deliverables.md`, and SKILL.md keeps each commandment as a one-sentence rule. A test holds SKILL.md to 30,000 characters and its description to 1,024.
+- serious-writing: SKILL.md has no code blocks or angle brackets, because Copilot flattened the code blocks into the surrounding text and escaped the angle brackets. The replacement maps and phrase families are tables, the pre-send procedure is a numbered list, and commands use FILE and PROFILE as placeholders.
+
+### Added
+
+- serious-writing ships the linter as `scripts/slop-lint.mjs`, copied by `npm run skill` and checked by the stale-file test, so the skill can lint where npx has no network. When no copy can run, the skill says to do the reading steps and tell the reader the linter did not run.
 
 ## [0.10.1]
 

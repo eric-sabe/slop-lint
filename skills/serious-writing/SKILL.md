@@ -19,38 +19,29 @@ Scope: chat replies, files, commit messages, PR bodies, code comments and docstr
 
 slop-lint is the linter, and this skill is how to write so it finds nothing. It also covers the checks the linter cannot run.
 
-```
-node slop-lint.mjs <file>                                    # inside a slop-lint checkout
-npx -y github:eric-sabe/slop-lint <file>                     # anywhere, main branch
-npx -y github:eric-sabe/slop-lint --fail-on-warn --profile pr <file>
-```
+Run it the first way that works. FILE stands for the path to check and PROFILE for a profile name.
 
-This skill tracks catalogue 0.10.1. Check that `--version` prints 0.10.1 or later before relying on a clean run.
+1. The copy bundled with this skill needs Node 18 or later and no network: `node scripts/slop-lint.mjs FILE`, with `scripts/` taken from this skill's folder.
+2. Inside a slop-lint checkout: `node slop-lint.mjs FILE`.
+3. With network access: `npx -y github:eric-sabe/slop-lint FILE`.
+
+Add `--fail-on-warn --profile PROFILE` to check a register. If none of the three runs, because the host has no Node or does not mount the skill folder, do pre-send steps 1 to 4 by reading, with references/catalogue.md open, and tell the reader the linter did not run. Never report a clean run that did not happen.
+
+This skill tracks catalogue 0.10.1. The bundled copy always matches it. For any other copy, check that `--version` prints 0.10.1 or later before relying on a clean run.
 
 The linter prints three kinds of line, each with its own symbol (a cross, a warning sign, an information sign):
 
-```
-FAIL      exit 1. The em-dash, and machine artifacts humans never type: chat
-          citation residue (ChatGPT content-reference and search-turn markers,
-          Gemini cite brackets), chatbot tracking parameters on links, and the
-          chat UI's regenerate-button label pasted with an answer.
-WARN      Words, phrases, constructions, smart quotes, emoji, heading and list
-          layout rules, matches that span lines.
-advisory  A document rate, printed for documents of 15+ sentences, never failing.
-          Sentence-length variation, participial clauses, nominalization density,
-          tricolons, hedge rate, negative-contrast density, copula avoidance, bold
-          and heading density, one-sentence-paragraph share, intensifier density.
-```
+| Line | Meaning |
+| --- | --- |
+| FAIL | Exit code 1. The em-dash, and machine artifacts humans never type: chat citation residue (ChatGPT content-reference and search-turn markers, Gemini cite brackets), chatbot tracking parameters on links, and the chat UI's regenerate-button label pasted with an answer. |
+| WARN | Words, phrases, constructions, smart quotes, emoji, heading and list layout rules, and matches that span lines. |
+| advisory | A document rate, printed for documents of 15 or more sentences and never failing: sentence-length variation, participial clauses, nominalization density, tricolons, hedge rate, negative-contrast density, copula avoidance, bold and heading density, one-sentence-paragraph share, and intensifier density. |
 
 Machine artifacts fail even inside code blocks, so never paste them anywhere in a file.
 
 The target is zero FAIL lines and zero WARN lines, with every advisory either fixed or justified in one sentence to the person who asked. A reference table that needs a heading per section is a valid justification. Treat a warning as a ban, the way `--fail-on-warn` does.
 
-Register groups are opt-in. Pass `--profile <name>` (repeatable, or a comma list), or name them in `.slop-lint.json` next to the file:
-
-```
-{"allow": ["tapestry"], "profiles": ["pr"]}
-```
+Register groups are opt-in. Pass `--profile PROFILE` (repeatable, or a comma list), or name them in a `.slop-lint.json` file next to the checked file, such as `{"allow": ["tapestry"], "profiles": ["pr"]}`.
 
 | Writing | Profile |
 | --- | --- |
@@ -81,85 +72,67 @@ T4. Bold appears at most about five times per document, never on a whole sentenc
 
 T5. A semicolon stays when it gives a related second point its own stress position. A semicolon that joins unrelated facts becomes a period. Semicolon count alone is no tell: three of four model samples in the repo corpus use fewer than the human baseline.
 
-T6. Headings use sentence case. A heading names its content or states a finding. Do not write colon-reveal headings, do not reach for stock headings, and keep colon subtitles under about four in ten headings. Prose is the default, and a heading per paragraph is inflation (measured: Pangram 2026, 0.5 headers per 10k words for humans against 11 for models).
-
-```
-colon reveal:   "## The fix: caching"           -> "## Cache the token check"
-stock headings: Key takeaways, Why it matters, Future outlook, Challenges and future directions
-```
+T6. Headings use sentence case. A heading names its content or states a finding. Do not write colon-reveal headings (write `## Cache the token check`, not `## The fix: caching`), do not use stock headings such as `Key takeaways`, `Why it matters`, `Future outlook` or `Challenges and future directions`, and keep colon subtitles under about four in ten headings. Prose is the default, and a heading per paragraph is inflation (measured: Pangram 2026, 0.5 headers per 10k words for humans against 11 for models).
 
 ### Words, phrases and constructions
 
-Every catalogue hit gets a rewrite. The usual fix is the concrete thing the vague word stood for. Default replacements for the most frequent hits:
+Every catalogue hit gets a rewrite. The usual fix is the concrete thing the vague word stood for. Default replacements for the most frequent hits, where square brackets mean "fill in the specific thing":
 
-```
-leverage, utilize, harness            -> use
-enhance, elevate, bolster             -> improve | <the specific verb>
-pivotal, paramount, crucial           -> main | (delete)
-additionally, furthermore, moreover   -> also | (delete)
-nevertheless, nonetheless             -> but | still
-comprehensive                         -> full | complete
-robust                                -> reliable | <what it survives>
-seamless, seamlessly                  -> (delete) | "with no X"
-landscape, ecosystem, realm           -> <the nouns: market, tools, field>
-journey, roadmap                      -> process | plan
-navigate                              -> handle | work through
-delve                                 -> look at | examine
-showcase                              -> show
-foster                                -> encourage | build
-notable, noteworthy                   -> (delete) | say why it counts
-streamline                            -> simplify | shorten
-empower, unlock, unleash              -> let | allow
-innovative, groundbreaking, cutting-edge, unprecedented, unparalleled -> new | say what is new
-myriad, plethora                      -> many | <the number>
-testament                             -> shows
-elucidate                             -> explain
-unveil                                -> show | release
-pinpoint                              -> find
-interplay                             -> interaction | <name the relation>
-load-bearing                          -> essential | <name what depends on it>
-quietly, genuinely, honestly, incredibly -> (delete)
-```
+| Word | Write instead |
+| --- | --- |
+| `leverage`, `utilize`, `harness` | use |
+| `enhance`, `elevate`, `bolster` | improve, or [the specific verb] |
+| `pivotal`, `paramount`, `crucial` | main, or delete |
+| `additionally`, `furthermore`, `moreover` | also, or delete |
+| `nevertheless`, `nonetheless` | but, still |
+| `comprehensive` | full, complete |
+| `robust` | reliable, or [what it survives] |
+| `seamless`, `seamlessly` | delete, or "with no X" |
+| `landscape`, `ecosystem`, `realm` | [the nouns: market, tools, field] |
+| `journey`, `roadmap` | process, plan |
+| `navigate` | handle, work through |
+| `delve` | look at, examine |
+| `showcase` | show |
+| `foster` | encourage, build |
+| `notable`, `noteworthy` | delete, or say why it counts |
+| `streamline` | simplify, shorten |
+| `empower`, `unlock`, `unleash` | let, allow |
+| `innovative`, `groundbreaking`, `cutting-edge`, `unprecedented`, `unparalleled` | new, or say what is new |
+| `myriad`, `plethora` | many, or [the number] |
+| `testament` | shows |
+| `elucidate` | explain |
+| `unveil` | show, release |
+| `pinpoint` | find |
+| `interplay` | interaction, or [name the relation] |
+| `load-bearing` | essential, or [name what depends on it] |
+| `quietly`, `genuinely`, `honestly`, `incredibly` | delete |
 
 Phrase families, each with its fix:
 
-```
-OPENERS   Certainly! | Great question | I'd be happy to help | you're absolutely right
-          -> delete; the first sentence is the answer
-CLOSERS   let me know if you'd like | would you like me to | is there anything else
-          | I hope this helps | in conclusion | to sum up
-          -> delete; end on the last useful fact
-STAGING   let that sink in | read that again | here's the kicker | The result? ...
-          | This matters. | Full stop. | earns its keep | doing a lot of work
-          | that's the whole point | the real unlock | let's break this down
-          -> delete the stage direction and keep the content
-PUFFERY   plays a crucial role | is a testament to | as a stark reminder
-          | despite these challenges | the complex interplay | become a focal point
-          | renewed sense of purpose
-          -> say what happened, with a number or a name
-HEDGE     it's worth noting | could potentially | may possibly | generally speaking
-          -> delete, or state the uncertainty once
-META      this article will explore | let's dive in | here's why
-          -> delete; start with the content
-LEAKAGE   as an AI | as of my last knowledge update | I don't have access to real-time
-          | Here is a revised version | pasted chat UI button text
-          -> delete; never paste chat residue into a deliverable
-```
+| Family | Examples | Fix |
+| --- | --- | --- |
+| Openers | `Certainly!`, `Great question`, `I'd be happy to help`, `you're absolutely right` | Delete; the first sentence is the answer |
+| Closers | `let me know if you'd like`, `would you like me to`, `is there anything else`, `I hope this helps`, `in conclusion`, `to sum up` | Delete; end on the last useful fact |
+| Staging | `let that sink in`, `read that again`, `here's the kicker`, `The result? ...`, `This matters.`, `Full stop.`, `earns its keep`, `doing a lot of work`, `that's the whole point`, `the real unlock`, `let's break this down` | Delete the stage direction and keep the content |
+| Puffery | `plays a crucial role`, `is a testament to`, `as a stark reminder`, `despite these challenges`, `the complex interplay`, `become a focal point`, `renewed sense of purpose` | Say what happened, with a number or a name |
+| Hedge | `it's worth noting`, `could potentially`, `may possibly`, `generally speaking` | Delete, or state the uncertainty once |
+| Meta | `this article will explore`, `let's dive in`, `here's why` | Delete; start with the content |
+| Leakage | `as an AI`, `as of my last knowledge update`, `I don't have access to real-time`, `Here is a revised version`, pasted chat UI button text | Delete; never paste chat residue into a deliverable |
 
 The negative-contrast family is the most frequent construction. Test each candidate by swapping its content nouns. If the sentence keeps its shape, it is the mold, so rewrite it as a plain declarative of the positive claim.
 
-```
-not just X, but Y | doesn't just X, it Y           -> state Y
-it's not X, it's Y | X isn't the A. It's the B      -> state B
-is no longer X. It is Y.                            -> state Y and when it changed
-Not because X. Because Y.                           -> "because Y"
-The question isn't X. The question is Y.            -> ask Y
-Not X. Not Y. Just Z. | no X, no Y, just Z          -> state Z
-can X ... can't X (verb echo)                       -> one sentence, one claim
-as an X rather than a Y                             -> "as an X"
-lowers X without lowering Y                         -> two plain clauses
-the real question is | the uncomfortable truth is   -> ask the question, state the fact
-```
+| Mold | Fix |
+| --- | --- |
+| `not just X, but Y`, `doesn't just X, it Y` | State Y |
+| `it's not X, it's Y`, `X isn't the A. It's the B` | State B |
+| `is no longer X. It is Y.` | State Y and when it changed |
+| `Not because X. Because Y.` | Write "because Y" |
+| `The question isn't X. The question is Y.` | Ask Y |
+| `Not X. Not Y. Just Z.`, `no X, no Y, just Z` | State Z |
+| `can X ... can't X` (verb echo) | One sentence, one claim |
+| `as an X rather than a Y` | Write "as an X" |
+| `lowers X without lowering Y` | Two plain clauses |
+| `the real question is`, `the uncomfortable truth is` | Ask the question, or state the fact |
 
 One instance of the family is human-plausible. Model text runs about six times the human rate (measured: Antislop 2025), so the linter warns on each hit and the advisory tracks density. Rhetorical questions in general are fine, since humans ask assertive rhetorical questions at twice the model rate (measured: Bakhshi 2026). Only the self-answered fragment question is banned.
 
@@ -212,22 +185,12 @@ Bennett's six moves (salience flag, contrast reframe, verdict intensifier, signp
 
 ### Pre-send procedure
 
-```
-1. Typography. Search for U+2014, a spaced double hyphen, U+2018 to U+201D,
-   emoji and arrows.                                                Must be 0.
-2. Words and phrases. Scan against the maps above and references/catalogue.md.
-   Rewrite each hit.
-3. Constructions. For every sentence containing not, isn't, doesn't, no longer,
-   rather than, without or because, run the noun-swap test.
-4. Structure pass, always, even when steps 1 to 3 found nothing.
-   First sentence: R10, R22. Last sentence: R7, R8, R11, R12.
-   Then R1 triples, R2 sentence-final -ing clauses, T4 bold and bullet runs,
-   T6 headings, R18 one-sentence paragraphs, R19 copulas, R13 to R16.
-5. Run the linter with the register's profile:
-     npx -y github:eric-sabe/slop-lint --fail-on-warn --profile <name> <file>
-   Fix every FAIL and WARN. Fix each advisory or say why it stands.
+1. Typography. Search for U+2014, a spaced double hyphen, U+2018 to U+201D, emoji and arrows. The count must be 0.
+2. Words and phrases. Scan against the tables above and references/catalogue.md, and rewrite each hit.
+3. Constructions. For every sentence containing not, isn't, doesn't, no longer, rather than, without or because, run the noun-swap test.
+4. Structure pass, always, even when steps 1 to 3 found nothing. Check the first sentence for R10 and R22, and the last sentence for R7, R8, R11 and R12. Then check R1 triples, R2 sentence-final -ing clauses, T4 bold and bullet runs, T6 headings, R18 one-sentence paragraphs, R19 copulas, and R13 to R16.
+5. Run the linter with the register's profile, such as `node scripts/slop-lint.mjs --fail-on-warn --profile PROFILE FILE` (see the linter contract for the other ways to run it). Fix every FAIL and WARN. Fix each advisory or say why it stands.
 6. Rerun until clean.
-```
 
 Step 4 runs even when step 2 is clean, because suppressing one tell moves output to another. Opus 5.5 nearly dropped the em-dash and halved its stock vocabulary against Opus 5, but used 2.5 times the bold lead-in bullets and 35% more three-part lists (measured: Bennett 2026).
 
