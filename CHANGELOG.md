@@ -4,6 +4,12 @@ Notable changes to the slop-lint tool and its tell catalogue. Format roughly fol
 [Keep a Changelog](https://keepachangelog.com/); the package version and the catalogue
 version move together.
 
+## [Unreleased]
+
+### Changed
+
+- serious-writing: SKILL.md is down from 36,543 to about 25,000 characters, under the 30,000-character limit GitHub Copilot sets for skill instructions. The test for each commandment, the facts-and-sources rules, the drafting procedure and the revision rules moved to `references/deliverables.md`, and SKILL.md keeps each commandment as a one-sentence rule. A test holds SKILL.md to 30,000 characters and its description to 1,024.
+
 ## [0.10.1]
 
 ### Added

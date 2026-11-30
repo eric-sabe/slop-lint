@@ -493,6 +493,14 @@ test("serious-writing skill: tracks this catalogue version and lints clean under
   }
 });
 
+test("serious-writing skill: SKILL.md fits upload limits", () => {
+  // GitHub Copilot rejects skill instructions over 30,000 characters.
+  const skill = readFileSync("skills/serious-writing/SKILL.md", "utf8");
+  assert.ok([...skill].length <= 30000, `SKILL.md is ${[...skill].length} characters; move detail into references/`);
+  const desc = skill.match(/^description: "(.*)"$/m)[1];
+  assert.ok(desc.length <= 1024, `description is ${desc.length} characters`);
+});
+
 test("code history rule skips version and deprecation notes", () => {
   const py = '"""Dispatch.\n\n.. versionchanged:: 0.7\n   This code was moved to the new dispatcher.\n"""\n';
   assert.ok(!has(py, "history narration", { code: CODE_EXTS[".py"], profiles: ["code"] }));
