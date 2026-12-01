@@ -397,6 +397,9 @@ test("academic profile: count announcers, teasers and empty pointers (0.10.2)", 
   assert.ok(has("An automated review produced them, and Section~\\ref{sec:limitations} states its limits.", "pointer with no content", ac));
   assert.ok(has("A value seen on a channel did not necessarily originate on the web side.", "hedged denial", ac));
   assert.ok(!has("A hit is not necessarily a leak, because the SDK may own the page.", "hedged denial", ac));
+  assert.ok(has("Counting each family once gives 27.1%, so apps built from shared templates do not drive the figure.", "self-verdict", ac));
+  assert.ok(has("Exact matching found all but 2 of them, so the counts for cookies are not an artifact of the matching.", "self-verdict", ac));
+  assert.ok(!has("The rate was 27.2%, or 27.1% when each template family is counted once.", "self-verdict", ac));
   // A count that delivers its items after a colon is not an announcer, and plain counts of things are fine.
   assert.ok(!has("These results matter for two reasons: the bridge is not the main route, and tabs are isolated.", "count announcer", ac));
   assert.ok(!has("The suite has 39 checks. The table has five columns and three rows of data.", "count announcer", ac));

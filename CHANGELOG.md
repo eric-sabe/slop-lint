@@ -24,9 +24,13 @@ version move together.
   on the web side." says what is not necessarily true and leaves what is true to the
   next sentence. It fires only when no reason follows in the same sentence (no
   "because", "since", "unless", "when" or "if", and no colon).
-- **serious-writing R26 to R29** describe count announcers, teasers, hedged denials
-  and spelled-out corollaries (a "therefore" sentence that restates what the previous
-  one implies; no rule, since it needs the previous sentence to judge).
+- **Self-verdict, in the `academic` profile.** A result followed by the writer's ruling
+  on an objection nobody raised: "..., so apps built from shared templates do not
+  drive the figure", "..., so the counts are not an artifact of the matching".
+- **serious-writing R26 to R30** describe count announcers, teasers, hedged denials,
+  self-verdicts and spelled-out corollaries. The last, a "therefore" sentence that
+  restates what the previous one implies, has no rule, since it needs the previous
+  sentence to judge.
 
 ## [0.10.1]
 

@@ -594,6 +594,8 @@ teaser ("the reason is informative"): give the reason
     /\b(the|this|that) (reason|difference|distinction|contrast) is (informative|instructive|telling|revealing|worth noting)\b/i
 hedged denial ("did not necessarily ..."): say what is true instead, with the cases
     /\b(do|does|did|is|are|was|were|will|would|can|could|may|might|need)(n't| not) necessarily [^.?!:;]{1,70}\.(\s|$)/i
+self-verdict ("so X does not drive the figure"): give the number and let it stand
+    /\bso [^.?!:;]{1,60}\b((do|does|did) not (drive|explain|account for|overfit|bias|inflate|distort)|(is|are|was|were) not (an artifact|artifacts|driven by|explained by|due to))\b/i
 pointer with no content ("Section 8 states its limits"): say the limit, then cite the section
     /\b(Section|Appendix|Chapter)\b[^.?!;]{0,40} (states|describes|discusses|details|explains|covers) (its|their|these|those) (limits|limitations|details|caveats)\b/
 ```
