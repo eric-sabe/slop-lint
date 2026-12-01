@@ -1,6 +1,6 @@
 # Catalogue (generated)
 
-Generated from slop-lint.mjs catalogue 0.10.1 by `node build-skill.mjs`. Do not edit by hand: change the linter, then regenerate. Every entry is a ban for serious-writing, whatever its severity in the linter. Matching is case-insensitive and whole-word for words. Tells are listed only inside code blocks, which the linter skips, so this file lints clean.
+Generated from slop-lint.mjs catalogue 0.10.2 by `node build-skill.mjs`. Do not edit by hand: change the linter, then regenerate. Every entry is a ban for serious-writing, whatever its severity in the linter. Matching is case-insensitive and whole-word for words. Tells are listed only inside code blocks, which the linter skips, so this file lints clean.
 
 Evidence grades: M1 large corpus or controlled study, M2 measured but weaker, P independent practitioner reports, A anecdote. An era label records when a tell peaked. It does not lift the ban: older models stay in use.
 
@@ -562,7 +562,7 @@ bold tag header ("**Strengths:**")
 
 ### academic
 
-papers: centrality-claim openers, gap formulas, citation clumps.
+papers: centrality-claim openers, gap formulas, citation clumps, count announcers and teasers.
 
 ```
 # CARS introduction study (arXiv 2610.01353: centrality openers 58-84% models vs 46% humans); Pangram; serious-writing S7/S16
@@ -577,6 +577,23 @@ vague attribution ("studies have shown"): name the study
     /\b(studies|research) (have|has) (shown|demonstrated|found)\b/i
 citation clump ("[3-9]"): name the two or three studies that matter
     /\[\d+\s*[-\u2013]\s*\d+\]/
+```
+
+```
+# author read-through of one LLM-drafted paper (2026-12-01); serious-writing R20
+# since 0.10.2; evidence A; screened 2026-12-01
+count announcer ("X has four stages."): fold the count into the first item, or delete
+    /^[A-Z][^.?!:;]{0,60}\b(ha[sd]|have|holds?|records?|combines?|faces?|answers?|serves?|involves?|comprises?|consists? of|proceeds? in) (two|three|four|five|six|seven) (further |more |main |distinct |separate |additional )?((kinds?|types?) of [a-z]+|stages|steps|parts|components|properties|purposes|challenges|questions|shapes|phases|conditions|reasons)( [a-z]+){0,6}\.(\s|$)/
+count announcer ("Three implications follow"): delete; the items show the structure
+    /^(two|three|four|five|six|seven) [a-z ]{0,24}(implications|observations|lessons|points|conclusions|consequences) (follow|emerge|stand out)\b/i
+teaser ("how it does so depends on ..."): say how, or cut the clause
+    /\b(how|what|why|whether|which) [^.?!:;]{1,50}\bdepends? on (the|its|their|each|that) [^.?!:;,]{1,40}\.(\s|$)/i
+teaser ("needs a similar qualification"): state the qualification
+    /\b(needs?|requires?|deserves?|calls? for) (a|one|two|three|a similar|a further|another) (qualifications?|caveats?|clarifications?)\b/i
+teaser ("the reason is informative"): give the reason
+    /\b(the|this|that) (reason|difference|distinction|contrast) is (informative|instructive|telling|revealing|worth noting)\b/i
+pointer with no content ("Section 8 states its limits"): say the limit, then cite the section
+    /\b(Section|Appendix|Chapter)\b[^.?!;]{0,40} (states|describes|discusses|details|explains|covers) (its|their|these|those) (limits|limitations|details|caveats)\b/
 ```
 
 ### code

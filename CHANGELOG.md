@@ -4,6 +4,24 @@ Notable changes to the slop-lint tool and its tell catalogue. Format roughly fol
 [Keep a Changelog](https://keepachangelog.com/); the package version and the catalogue
 version move together.
 
+## [0.10.2]
+
+### Added
+
+- **Count announcers and teasers, in the `academic` profile.** A human read of an
+  LLM-drafted measurement paper that 0.10.1 passed clean found two announcer shapes,
+  about a dozen instances in 13 pages. A count announcer is a short sentence whose
+  only content is a number of things to come ("Our pipeline has four stages.",
+  "Three implications follow."). A teaser says that something depends, differs or
+  needs qualifying and stops there ("how it does so depends on the channel's shape",
+  "needs a similar qualification", "the reason is informative"). A third rule
+  catches a pointer with no content ("Section 8 states its limits"). In each case
+  the next sentence delivers what the first one promised, so the announcing sentence
+  can go. Anecdote grade (one document); zero hits on the 55-document human baseline
+  and on the model samples, neither of which contains papers. A count that delivers
+  its items after a colon does not fire.
+- **serious-writing R26 and R27** describe the two shapes and their fixes.
+
 ## [0.10.1]
 
 ### Added

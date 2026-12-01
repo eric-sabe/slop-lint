@@ -56,7 +56,7 @@ import { readFileSync, readdirSync, statSync, existsSync, realpathSync } from "n
 import { join, sep, extname } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const VERSION = "0.10.1";
+export const VERSION = "0.10.2";
 
 // Opt-in register groups. A WORD_GROUPS / PHRASE_GROUPS entry with a `profile` only
 // runs when that profile is enabled (--profile, or "profiles" in .slop-lint.json).
@@ -67,7 +67,7 @@ export const PROFILES = {
   fiction: "fiction: creative-writing slop vocabulary (Antislop)",
   wiki: "encyclopedic prose: notability padding, legacy puffery, stock sections",
   review: "peer reviews: second-tier praise adjectives, bold tag headers",
-  academic: "papers: centrality-claim openers, gap formulas, citation clumps",
+  academic: "papers: centrality-claim openers, gap formulas, citation clumps, count announcers and teasers",
   code: "code files: lint comments only, plus code-comment rules (chat leakage, step narration, history comments, placeholders)",
 };
 
@@ -588,6 +588,27 @@ export const PHRASE_GROUPS = [
       // general prose fails the screen here (MedlinePlus: "some research has shown"), so academic only
       { re: /\b(studies|research) (have|has) (shown|demonstrated|found)\b/i, msg: 'vague attribution ("studies have shown"): name the study' },
       { re: /\[\d+\s*[-\u2013]\s*\d+\]/, msg: 'citation clump ("[3-9]"): name the two or three studies that matter' },
+    ],
+  },
+  {
+    // Two announcer shapes found by a human read of an LLM-drafted measurement paper
+    // (2026-12-01) that 0.10.1 passed clean. Both promise content the next sentence
+    // delivers, so the announcing sentence can be deleted or folded into the first item.
+    // Anecdote grade: one document. Kept to the academic profile, where the house rule
+    // "no sentences about the document" applies; a real First/Second/Third list may
+    // still earn its count, so these are prompts to review like every warning.
+    since: "0.10.2",
+    profile: "academic",
+    source: "author read-through of one LLM-drafted paper (2026-12-01); serious-writing R20",
+    evidence: "A",
+    screened: "2026-12-01",
+    rules: [
+      { re: /^[A-Z][^.?!:;]{0,60}\b(ha[sd]|have|holds?|records?|combines?|faces?|answers?|serves?|involves?|comprises?|consists? of|proceeds? in) (two|three|four|five|six|seven) (further |more |main |distinct |separate |additional )?((kinds?|types?) of [a-z]+|stages|steps|parts|components|properties|purposes|challenges|questions|shapes|phases|conditions|reasons)( [a-z]+){0,6}\.(\s|$)/, msg: 'count announcer ("X has four stages."): fold the count into the first item, or delete', anchor: "sentence" },
+      { re: /^(two|three|four|five|six|seven) [a-z ]{0,24}(implications|observations|lessons|points|conclusions|consequences) (follow|emerge|stand out)\b/i, msg: 'count announcer ("Three implications follow"): delete; the items show the structure', anchor: "sentence" },
+      { re: /\b(how|what|why|whether|which) [^.?!:;]{1,50}\bdepends? on (the|its|their|each|that) [^.?!:;,]{1,40}\.(\s|$)/i, msg: 'teaser ("how it does so depends on ..."): say how, or cut the clause' },
+      { re: /\b(needs?|requires?|deserves?|calls? for) (a|one|two|three|a similar|a further|another) (qualifications?|caveats?|clarifications?)\b/i, msg: 'teaser ("needs a similar qualification"): state the qualification' },
+      { re: /\b(the|this|that) (reason|difference|distinction|contrast) is (informative|instructive|telling|revealing|worth noting)\b/i, msg: 'teaser ("the reason is informative"): give the reason' },
+      { re: /\b(Section|Appendix|Chapter)\b[^.?!;]{0,40} (states|describes|discusses|details|explains|covers) (its|their|these|those) (limits|limitations|details|caveats)\b/, msg: 'pointer with no content ("Section 8 states its limits"): say the limit, then cite the section' },
     ],
   },
   {

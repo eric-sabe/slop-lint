@@ -383,6 +383,25 @@ test("profiles gate register groups", () => {
   assert.ok(has("Prior work [3-9] studied this.", "citation clump", { profiles: ["academic"] }));
 });
 
+test("academic profile: count announcers, teasers and empty pointers (0.10.2)", () => {
+  const ac = { profiles: ["academic"] };
+  assert.ok(has("Our pipeline has four stages. The first stage collects apps.", "count announcer", ac));
+  assert.ok(has("For each capability the analysis records two properties. The first is whose code it is in.", "count announcer", ac));
+  assert.ok(has("The registry holds three further kinds of entry that are not channels.", "count announcer", ac));
+  assert.ok(has("Three implications follow, each limited to what these runs observed.", "Three implications follow", ac));
+  assert.ok(has("The agent records every channel, and how it does so depends on the channel's shape.", "teaser", ac));
+  assert.ok(has("Navigation interception needs a similar qualification, because the value is a URL.", "teaser", ac));
+  assert.ok(has("The count depends on the criterion, and the reason is informative.", "teaser", ac));
+  assert.ok(has("These figures come from an automated review, and Section 8 states its limits.", "pointer with no content", ac));
+  assert.ok(has("An automated review produced them, and Section~\\ref{sec:limitations} states its limits.", "pointer with no content", ac));
+  // A count that delivers its items after a colon is not an announcer, and plain counts of things are fine.
+  assert.ok(!has("These results matter for two reasons: the bridge is not the main route, and tabs are isolated.", "count announcer", ac));
+  assert.ok(!has("The suite has 39 checks. The table has five columns and three rows of data.", "count announcer", ac));
+  assert.ok(!has("What the app receives depends on the page: a cookie on sign-in pages and a URL elsewhere.", "teaser", ac));
+  // Off by default.
+  assert.equal(lintText("Our pipeline has four stages. Three implications follow.").hits.length, 0);
+});
+
 test("fenced code and inline code are skipped by word and phrase rules, not by the em-dash", () => {
   const t = "Use `leverage` as the flag name.\n\n```\nwe leverage synergy\n```\n";
   assert.equal(lintText(t).hits.length, 0);
