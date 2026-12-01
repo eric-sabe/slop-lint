@@ -583,7 +583,7 @@ citation clump ("[3-9]"): name the two or three studies that matter
 # author read-through of one LLM-drafted paper (2026-12-01); serious-writing R20
 # since 0.10.2; evidence A; screened 2026-12-01
 count announcer ("X has four stages."): fold the count into the first item, or delete
-    /^[A-Z][^.?!:;]{0,60}\b(ha[sd]|have|holds?|records?|combines?|faces?|answers?|serves?|involves?|comprises?|consists? of|proceeds? in) (two|three|four|five|six|seven) (further |more |main |distinct |separate |additional )?((kinds?|types?) of [a-z]+|stages|steps|parts|components|properties|purposes|challenges|questions|shapes|phases|conditions|reasons)( [a-z]+){0,6}\.(\s|$)/
+    /^[A-Z][^.?!:;]{0,60}\b(ha[sd]|have|holds?|records?|combines?|faces?|answers?|serves?|involves?|comprises?|consists? of|proceeds? in) (two|three|four|five|six|seven) (further |more |main |distinct |separate |additional )?((kinds|types)( of [a-z]+)?|stages|steps|parts|components|properties|purposes|challenges|questions|shapes|phases|conditions|reasons)( [a-z]+){0,6}\.(\s|$)/
 count announcer ("Three implications follow"): delete; the items show the structure
     /^(two|three|four|five|six|seven) [a-z ]{0,24}(implications|observations|lessons|points|conclusions|consequences) (follow|emerge|stand out)\b/i
 teaser ("how it does so depends on ..."): say how, or cut the clause

@@ -388,6 +388,7 @@ test("academic profile: count announcers, teasers and empty pointers (0.10.2)", 
   assert.ok(has("Our pipeline has four stages. The first stage collects apps.", "count announcer", ac));
   assert.ok(has("For each capability the analysis records two properties. The first is whose code it is in.", "count announcer", ac));
   assert.ok(has("The registry holds three further kinds of entry that are not channels.", "count announcer", ac));
+  assert.ok(has("The registry holds four further kinds that are not channels. Four companion APIs move data.", "count announcer", ac));
   assert.ok(has("Three implications follow, each limited to what these runs observed.", "Three implications follow", ac));
   assert.ok(has("The agent records every channel, and how it does so depends on the channel's shape.", "teaser", ac));
   assert.ok(has("Navigation interception needs a similar qualification, because the value is a URL.", "teaser", ac));
