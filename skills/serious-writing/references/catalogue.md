@@ -592,6 +592,8 @@ teaser ("needs a similar qualification"): state the qualification
     /\b(needs?|requires?|deserves?|calls? for) (a|one|two|three|a similar|a further|another) (qualifications?|caveats?|clarifications?)\b/i
 teaser ("the reason is informative"): give the reason
     /\b(the|this|that) (reason|difference|distinction|contrast) is (informative|instructive|telling|revealing|worth noting)\b/i
+hedged denial ("did not necessarily ..."): say what is true instead, with the cases
+    /\b(do|does|did|is|are|was|were|will|would|can|could|may|might|need)(n't| not) necessarily [^.?!:;]{1,70}\.(\s|$)/i
 pointer with no content ("Section 8 states its limits"): say the limit, then cite the section
     /\b(Section|Appendix|Chapter)\b[^.?!;]{0,40} (states|describes|discusses|details|explains|covers) (its|their|these|those) (limits|limitations|details|caveats)\b/
 ```

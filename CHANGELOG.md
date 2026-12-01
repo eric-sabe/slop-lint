@@ -20,7 +20,13 @@ version move together.
   can go. Anecdote grade (one document); zero hits on the 55-document human baseline
   and on the model samples, neither of which contains papers. A count that delivers
   its items after a colon does not fire.
-- **serious-writing R26 and R27** describe the two shapes and their fixes.
+- **Hedged denial, in the `academic` profile.** "A value did not necessarily originate
+  on the web side." says what is not necessarily true and leaves what is true to the
+  next sentence. It fires only when no reason follows in the same sentence (no
+  "because", "since", "unless", "when" or "if", and no colon).
+- **serious-writing R26 to R29** describe count announcers, teasers, hedged denials
+  and spelled-out corollaries (a "therefore" sentence that restates what the previous
+  one implies; no rule, since it needs the previous sentence to judge).
 
 ## [0.10.1]
 

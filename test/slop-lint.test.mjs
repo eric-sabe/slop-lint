@@ -395,6 +395,8 @@ test("academic profile: count announcers, teasers and empty pointers (0.10.2)", 
   assert.ok(has("The count depends on the criterion, and the reason is informative.", "teaser", ac));
   assert.ok(has("These figures come from an automated review, and Section 8 states its limits.", "pointer with no content", ac));
   assert.ok(has("An automated review produced them, and Section~\\ref{sec:limitations} states its limits.", "pointer with no content", ac));
+  assert.ok(has("A value seen on a channel did not necessarily originate on the web side.", "hedged denial", ac));
+  assert.ok(!has("A hit is not necessarily a leak, because the SDK may own the page.", "hedged denial", ac));
   // A count that delivers its items after a colon is not an announcer, and plain counts of things are fine.
   assert.ok(!has("These results matter for two reasons: the bridge is not the main route, and tabs are isolated.", "count announcer", ac));
   assert.ok(!has("The suite has 39 checks. The table has five columns and three rows of data.", "count announcer", ac));
