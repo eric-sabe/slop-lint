@@ -1,20 +1,25 @@
 #!/usr/bin/env node
 /**
  * build-skill - regenerate skills/serious-writing/references/catalogue.md from the
- * linter's own catalogue, so the skill's ban list can never drift from slop-lint.mjs.
+ * linter's own catalogue, so the skill's ban list can never drift from slop-lint.mjs, and
+ * copy slop-lint.mjs to skills/serious-writing/scripts/ so the skill can lint where npx
+ * has no network.
  *
- *   node build-skill.mjs           # write the file
- *   node build-skill.mjs --check   # exit 1 if the file is stale (used by the tests)
+ *   node build-skill.mjs           # write both files
+ *   node build-skill.mjs --check   # exit 1 if either is stale (used by the tests)
  *
  * Everything that names a tell sits inside a code block, which the linter skips, so the
  * generated file passes its own lint. Machine artifacts are described, never spelled
  * out: the artifact rules fail even inside code blocks.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { VERSION, WORD_GROUPS, PHRASE_GROUPS, ARTIFACTS, PROFILES, RATE_THRESHOLDS } from "./slop-lint.mjs";
 
 export const OUT = fileURLToPath(new URL("./skills/serious-writing/references/catalogue.md", import.meta.url));
+export const SCRIPT = fileURLToPath(new URL("./skills/serious-writing/scripts/slop-lint.mjs", import.meta.url));
+const LINTER = fileURLToPath(new URL("./slop-lint.mjs", import.meta.url));
 
 // Artifact descriptions with the literal tokens replaced, so this file never trips them.
 const describe = (msg) => msg
@@ -95,13 +100,15 @@ ${Object.entries(RATE_THRESHOLDS).filter(([k]) => k !== "minSentences").map(([k,
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const text = render();
+  const outputs = [[OUT, render(), "catalogue.md"], [SCRIPT, readFileSync(LINTER, "utf8"), "scripts/slop-lint.mjs"]];
   if (process.argv.includes("--check")) {
-    let cur = ""; try { cur = readFileSync(OUT, "utf8"); } catch { /* missing */ }
-    if (cur !== text) { console.error("catalogue.md is stale: run `node build-skill.mjs`"); process.exit(1); }
-    console.log("catalogue.md is current");
+    for (const [path, text, name] of outputs) {
+      let cur = ""; try { cur = readFileSync(path, "utf8"); } catch { /* missing */ }
+      if (cur !== text) { console.error(`${name} is stale: run \`node build-skill.mjs\``); process.exit(1); }
+    }
+    console.log("catalogue.md and scripts/slop-lint.mjs are current");
   } else {
-    writeFileSync(OUT, text);
-    console.log(`wrote ${OUT}`);
+    mkdirSync(dirname(SCRIPT), { recursive: true });
+    for (const [path, text] of outputs) { writeFileSync(path, text); console.log(`wrote ${path}`); }
   }
 }

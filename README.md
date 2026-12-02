@@ -186,9 +186,9 @@ The catalogue draws on corpus studies (Kobak et al.'s PubMed excess vocabulary, 
 
 1. Every output (chat, files, commits, PR bodies, code comments): the linter contract, typography, the structural tells no regex sees, functional hedging, and a pre-send procedure that ends with a lint run.
 2. Professional deliverables (design docs, reports, proposals, READMEs, papers): twelve commandments, each with a test the writer runs on its own draft, plus rules for checking facts and sources.
-3. References: `academic.md` (introductions, related work, scope drift, citations, peer reviews), `registers.md` (email, social, PR, commit, code comments, wiki), and `catalogue.md`.
+3. References: `deliverables.md` (the commandment tests, facts and sources, the drafting procedure), `academic.md` (introductions, related work, scope drift, citations, peer reviews), `registers.md` (email, social, PR, commit, code comments, wiki), and `catalogue.md`.
 
-`references/catalogue.md` is generated from `slop-lint.mjs` by `npm run skill`, and a test fails when it is stale, so the skill's ban list cannot drift from the linter. Another test lints the skill under every profile and requires it to name the current catalogue version, so a catalogue bump forces a skill review.
+`references/catalogue.md` is generated from `slop-lint.mjs` by `npm run skill`, which also copies the linter to `scripts/slop-lint.mjs` so the skill can lint on hosts with no network. A test fails when either file is stale, so the skill's ban list cannot drift from the linter. Another test lints the skill under every profile and requires it to name the current catalogue version, so a catalogue bump forces a skill review.
 
 To install it for Claude Code, link the folder into your skills directory:
 

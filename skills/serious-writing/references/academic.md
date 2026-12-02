@@ -1,6 +1,6 @@
 # Academic writing
 
-Load this file for papers, theses, abstracts, grant and research proposals, literature reviews, peer reviews and rebuttal letters. Everything in SKILL.md applies, and this file adds what is specific to research prose. Run the linter with `--profile academic`, and add `--profile review` for a peer review.
+Load this file for papers, theses, abstracts, grant and research proposals, literature reviews, peer reviews and rebuttal letters. Everything in SKILL.md and deliverables.md applies, and this file adds what is specific to research prose. Run the linter with `--profile academic`, and add `--profile review` for a peer review.
 
 ## Origin
 
@@ -117,7 +117,7 @@ Fields differ:
 
 - CS and ML have the highest LLM share, with 22.5% of abstract sentences LLM-modified by September 2024 (measured: Liang et al. 2025). Look hardest at abstracts, introductions and reviews.
 - In biomedicine, audit the Discussion for scope drift and generic implications, and the reference list for fabricated or inaccurate clinical references.
-- In the humanities and social sciences, stance and authorial voice carry the argument, so the stance deficit and neutral drift (SKILL.md, "When revising") matter most. Hedge norms are higher there.
+- In the humanities and social sciences, stance and authorial voice carry the argument, so the stance deficit and neutral drift (deliverables.md, "When revising someone else's draft") matter most. Hedge norms are higher there.
 
 ## Sources
 
