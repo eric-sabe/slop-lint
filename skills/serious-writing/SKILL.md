@@ -1,6 +1,6 @@
 ---
 name: serious-writing
-description: "Apply to every reply and every written deliverable: chat answers, files, commit messages, PR descriptions, code comments, email, docs, reports, specs, proposals and papers. Covers two things. First, the slop-lint contract: write so the linter (catalogue 0.10.1) reports zero FAIL and zero WARN lines, with each advisory rate fixed or justified, plus the structural tells no regex can see. Second, professional-writing craft: twelve commandments, each with a test you run on your own draft, for any document a cold expert reader will act on or judge. Load references/deliverables.md for the commandment tests, references/academic.md for papers, theses, abstracts, research proposals, literature reviews and peer reviews. Load references/registers.md for chat, email, social posts, PR and commit text, code comments and encyclopedic articles. Replaces no-ai-tells and serious-academic."
+description: "Apply to every reply and every written deliverable: chat answers, files, commit messages, PR descriptions, code comments, email, docs, reports, specs, proposals and papers. Covers two things. First, the slop-lint contract: write so the linter (catalogue 0.10.2) reports zero FAIL and zero WARN lines, with each advisory rate fixed or justified, plus the structural tells no regex can see. Second, professional-writing craft: twelve commandments, each with a test you run on your own draft, for any document a cold expert reader will act on or judge. Load references/deliverables.md for the commandment tests, references/academic.md for papers, theses, abstracts, research proposals, literature reviews and peer reviews. Load references/registers.md for chat, email, social posts, PR and commit text, code comments and encyclopedic articles. Replaces no-ai-tells and serious-academic."
 ---
 
 # serious-writing
@@ -27,7 +27,7 @@ Run it the first way that works. FILE stands for the path to check and PROFILE f
 
 Add `--fail-on-warn --profile PROFILE` to check a register. If none of the three runs, because the host has no Node or does not mount the skill folder, do pre-send steps 1 to 4 by reading, with references/catalogue.md open, and tell the reader the linter did not run. Never report a clean run that did not happen.
 
-This skill tracks catalogue 0.10.1. The bundled copy always matches it. For any other copy, check that `--version` prints 0.10.1 or later before relying on a clean run.
+This skill tracks catalogue 0.10.2. The bundled copy always matches it. For any other copy, check that `--version` prints 0.10.2 or later before relying on a clean run.
 
 The linter prints three kinds of line, each with its own symbol (a cross, a warning sign, an information sign):
 
@@ -162,6 +162,11 @@ Read for these. Each row gives the test to run and the fix.
 | R18 | Broetry | Stacked one-sentence paragraphs; the linter advises when they pass 85% of eight or more paragraphs, a bar set above human oratory, and any run of three in prose is worth a look | Join sentences that share a point |
 | R19 | Copula avoidance | `serves as`, `stands as`, `functions as`, `acts as` where "is" fits | "is" |
 | R20 | Writing about the document | `The table below compares`, `In this section we`, `As mentioned above` | State the content. Introduce a table with what it shows |
+| R26 | Count announcer | A short sentence whose only content is a number of things to come (`X has four stages.`, `Three implications follow.`), followed by the list. The `academic` profile warns on it | Fold the count into the first item, or delete. Keep it only before a long First, Second, Third list |
+| R27 | Teaser | A clause that says something depends, differs or needs qualifying and stops there (`how it does so depends on the shape`, `needs a similar qualification`, `the reason is informative`). Ask "depends how?"; if the sentence cannot answer, it is a teaser. The `academic` profile warns on it | Say how, or cut the clause and let the next sentence carry it |
+| R28 | Hedged denial | A sentence that says what is `not necessarily` true and leaves what is true to the next sentence (`A value seen on a channel did not necessarily originate on the web side.`). It corrects an assumption nobody stated. The `academic` profile warns when no reason follows in the same sentence | State the positive fact with its cases: `Some values seen on a channel come from the device: ...` |
+| R29 | Spelled-out corollary | A `therefore` sentence that restates what the previous sentence already implies (`Script behavior is therefore logged in both mechanisms` after saying the tool is installed in both). Count the `therefore`s in a section; more than two or three is a sign | Delete the restatement and keep any new fact by folding it into the sentence before. Keep `therefore` for a design decision that follows from a stated problem |
+| R30 | Self-verdict | A result followed by the writer's ruling on an objection nobody raised (`..., so shared templates do not drive the figure`, `..., so the counts are not an artifact of the matching`, `..., so the revision did not overfit`). The `academic` profile warns on the common verbs | Give the second number beside the first and stop: `27.2%, or 27.1% when each family is counted once`. The reader can see that they agree |
 | R21 | Arguing with no one | `I'm not saying X, but`, `a tempting approach would be`, a rebuttal nobody asked for | Delete (commandment 5) |
 | R22 | Wrong-reader reply | The reply re-explains background the asker supplied, and the answer arrives last | Put the answer first and cut the supplied background |
 | R23 | Heading echo | The first sentence under a heading repeats the heading | Start with new content |

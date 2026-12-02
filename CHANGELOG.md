@@ -4,16 +4,40 @@ Notable changes to the slop-lint tool and its tell catalogue. Format roughly fol
 [Keep a Changelog](https://keepachangelog.com/); the package version and the catalogue
 version move together.
 
-## [Unreleased]
+## [0.10.2]
+
+### Added
+
+- **Count announcers and teasers, in the `academic` profile.** A human read of an
+  LLM-drafted measurement paper that 0.10.1 passed clean found two announcer shapes,
+  about a dozen instances in 13 pages. A count announcer is a short sentence whose
+  only content is a number of things to come ("Our pipeline has four stages.",
+  "Three implications follow."). A teaser says that something depends, differs or
+  needs qualifying and stops there ("how it does so depends on the channel's shape",
+  "needs a similar qualification", "the reason is informative"). A third rule
+  catches a pointer with no content ("Section 8 states its limits"). In each case
+  the next sentence delivers what the first one promised, so the announcing sentence
+  can go. Anecdote grade (one document); zero hits on the 55-document human baseline
+  and on the model samples, neither of which contains papers. A count that delivers
+  its items after a colon does not fire.
+- **Hedged denial, in the `academic` profile.** "A value did not necessarily originate
+  on the web side." says what is not necessarily true and leaves what is true to the
+  next sentence. It fires only when no reason follows in the same sentence (no
+  "because", "since", "unless", "when" or "if", and no colon).
+- **Self-verdict, in the `academic` profile.** A result followed by the writer's ruling
+  on an objection nobody raised: "..., so apps built from shared templates do not
+  drive the figure", "..., so the counts are not an artifact of the matching".
+- **serious-writing R26 to R30** describe count announcers, teasers, hedged denials,
+  self-verdicts and spelled-out corollaries. The last, a "therefore" sentence that
+  restates what the previous one implies, has no rule, since it needs the previous
+  sentence to judge.
+- serious-writing ships the linter as `scripts/slop-lint.mjs`, copied by `npm run skill` and checked by the stale-file test, so the skill can lint where npx has no network. When no copy can run, the skill says to do the reading steps and tell the reader the linter did not run.
 
 ### Changed
 
 - serious-writing: SKILL.md is down from 36,543 to about 25,000 characters, under the 30,000-character limit Copilot sets for skill instructions. The test for each commandment, the facts-and-sources rules, the drafting procedure and the revision rules moved to `references/deliverables.md`, and SKILL.md keeps each commandment as a one-sentence rule. A test holds SKILL.md to 30,000 characters and its description to 1,024.
 - serious-writing: SKILL.md has no code blocks or angle brackets, because Copilot flattened the code blocks into the surrounding text and escaped the angle brackets. The replacement maps and phrase families are tables, the pre-send procedure is a numbered list, and commands use FILE and PROFILE as placeholders.
 
-### Added
-
-- serious-writing ships the linter as `scripts/slop-lint.mjs`, copied by `npm run skill` and checked by the stale-file test, so the skill can lint where npx has no network. When no copy can run, the skill says to do the reading steps and tell the reader the linter did not run.
 
 ## [0.10.1]
 
