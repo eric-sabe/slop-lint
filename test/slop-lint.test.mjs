@@ -383,6 +383,28 @@ test("profiles gate register groups", () => {
   assert.ok(has("Prior work [3-9] studied this.", "citation clump", { profiles: ["academic"] }));
 });
 
+test("academic profile: negation carried by the noun (0.10.3)", () => {
+  const ac = { profiles: ["academic"] };
+  const tag = 'action verb with a "no" object';
+  assert.ok(has("Most apps recorded none of it on a bridge.", "mannered negation", ac));
+  assert.ok(has("These are events that no rule classifies.", "negative-subject clause", ac));
+  assert.ok(has("It links a call to an event whose value no parser matches.", "negative-subject clause", ac));
+  assert.ok(has("One channel recorded no event, and neither did the companion API.", "and neither did", ac));
+  for (const s of ["Forty apps opened no tab.", "The run recorded no event.", "One rule matched nothing.", "The page made no call to the app.", "The WebView has logged nothing."]) {
+    assert.ok(has(s, tag, ac), s);
+  }
+  // Passives, existence statements, stative verbs and idioms stay clean.
+  for (const s of ["The last row holds events for which no origin was recorded.", "Is a statement that no review was required sufficient?", "We found that no app exists in both sets."]) {
+    assert.ok(!has(s, "negative-subject clause", ac), s);
+  }
+  for (const s of ["The study involves no human subjects.", "It has no means of signing in.", "They found no evidence of deployment.", "The agent records no longer than 300 s.", "Make no mistake about it.", "That makes no sense.", "We observed no event for either."]) {
+    assert.ok(!has(s, tag, ac), s);
+  }
+  assert.ok(!has("None of it worked.", "mannered negation", ac));
+  // Off without the profile.
+  assert.equal(lintText("Forty apps opened no tab, and neither did the rest.").hits.length, 0);
+});
+
 test("academic profile: count announcers, teasers and empty pointers (0.10.2)", () => {
   const ac = { profiles: ["academic"] };
   assert.ok(has("Our pipeline has four stages. The first stage collects apps.", "count announcer", ac));

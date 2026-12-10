@@ -4,6 +4,23 @@ Notable changes to the slop-lint tool and its tell catalogue. Format roughly fol
 [Keep a Changelog](https://keepachangelog.com/); the package version and the catalogue
 version move together.
 
+## [0.10.3]
+
+### Added
+
+- **Negation carried by the noun, in the `academic` profile.** Four shapes that the author
+  of an LLM-drafted measurement paper flagged one at a time during a line-by-line read,
+  after 0.10.2 passed the paper clean. In each, `no` or `none` carries a negative that a
+  person would put on the verb: "recorded none of it on a bridge", "events that no rule
+  classifies", "recorded no event in any app, and neither did the companion API", and
+  "40 opened no tab". The fix is to name the actor and negate the verb ("did not receive
+  it", "that the rules do not classify", "did not open a tab"). Stative verbs ("has no
+  means", "found no evidence"), passives ("for which no origin was recorded") and
+  idioms are excluded; the first draft of the last rule fired on "make no mistake" in a
+  baseline speech and was narrowed until the human baseline had zero hits. Anecdote
+  grade (one document), so the rules are opt-in with the profile.
+- **serious-writing R31** describes the shape and its fix.
+
 ## [0.10.2]
 
 ### Added
