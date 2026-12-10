@@ -1,6 +1,6 @@
 # Catalogue (generated)
 
-Generated from slop-lint.mjs catalogue 0.10.2 by `node build-skill.mjs`. Do not edit by hand: change the linter, then regenerate. Every entry is a ban for serious-writing, whatever its severity in the linter. Matching is case-insensitive and whole-word for words. Tells are listed only inside code blocks, which the linter skips, so this file lints clean.
+Generated from slop-lint.mjs catalogue 0.10.3 by `node build-skill.mjs`. Do not edit by hand: change the linter, then regenerate. Every entry is a ban for serious-writing, whatever its severity in the linter. Matching is case-insensitive and whole-word for words. Tells are listed only inside code blocks, which the linter skips, so this file lints clean.
 
 Evidence grades: M1 large corpus or controlled study, M2 measured but weaker, P independent practitioner reports, A anecdote. An era label records when a tell peaked. It does not lift the ban: older models stay in use.
 
@@ -598,6 +598,19 @@ self-verdict ("so X does not drive the figure"): give the number and let it stan
     /\bso [^.?!:;]{1,60}\b((do|does|did) not (drive|explain|account for|overfit|bias|inflate|distort)|(is|are|was|were) not (an artifact|artifacts|driven by|explained by|due to))\b/i
 pointer with no content ("Section 8 states its limits"): say the limit, then cite the section
     /\b(Section|Appendix|Chapter)\b[^.?!;]{0,40} (states|describes|discusses|details|explains|covers) (its|their|these|those) (limits|limitations|details|caveats)\b/
+```
+
+```
+# author read-through of one LLM-drafted paper (2026-12-07); serious-writing R31
+# since 0.10.3; evidence A; screened 2026-12-07
+mannered negation ("recorded none of it"): negate the verb ("did not record it")
+    /\b(record|receiv|show|carr(y|i)|contain|find|found|us|sen[dt]|keep|kept|see|saw|ha[sd]|have|get|got|tak|took|leav|left)(e|es|ed|s|ing)? none of (it|them|this|these|that|those)\b/i
+negative-subject clause ("that no rule classifies"): name the actor and negate the verb ("that the rules do not classify")
+    /\b(that|which|whose [a-z]+|(to|in|for|on) which) no (?:(?!(?:was|were|is|are|has|had|have|been|be|can|could|will|would|did|does|need|needs|exists?|remains?)\b)[a-z]+ ){1,2}(?!(?:was|were|is|are|has|had|have|been|be|can|could|will|would|did|does|need|needs|exists?|remains?)\b)[a-z]+(?:s|ed)\b/i
+trailing "and neither did X": join the subjects under one verb ("we saw no event for X or Y")
+    /(,|\band|\bnor|;) neither (did|does|do|was|were|is|are|has|have|had|can|could|would|will) [a-z]/i
+action verb with a "no" object ("recorded no event", "matched nothing"): negate the verb ("did not record an event")
+    /\b(record|open|ma[dk]e|produc|deliver|match|classif(y|i)|logg?|emit|trigger|launch|load)(e|es|ed|s|ing)? (no|nothing)\b(?! (longer|more|less|fewer|later|sooner|matter|doubt|mistake|sense|difference|secret|bones)\b)/i
 ```
 
 ### code

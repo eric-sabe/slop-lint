@@ -56,7 +56,7 @@ import { readFileSync, readdirSync, statSync, existsSync, realpathSync } from "n
 import { join, sep, extname } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const VERSION = "0.10.2";
+export const VERSION = "0.10.3";
 
 // Opt-in register groups. A WORD_GROUPS / PHRASE_GROUPS entry with a `profile` only
 // runs when that profile is enabled (--profile, or "profiles" in .slop-lint.json).
@@ -611,6 +611,27 @@ export const PHRASE_GROUPS = [
       { re: /\b(do|does|did|is|are|was|were|will|would|can|could|may|might|need)(n't| not) necessarily [^.?!:;]{1,70}\.(\s|$)/i, msg: 'hedged denial ("did not necessarily ..."): say what is true instead, with the cases', unless: /\b(because|since|unless|when|if)\b/i },
       { re: /\bso [^.?!:;]{1,60}\b((do|does|did) not (drive|explain|account for|overfit|bias|inflate|distort)|(is|are|was|were) not (an artifact|artifacts|driven by|explained by|due to))\b/i, msg: 'self-verdict ("so X does not drive the figure"): give the number and let it stand' },
       { re: /\b(Section|Appendix|Chapter)\b[^.?!;]{0,40} (states|describes|discusses|details|explains|covers) (its|their|these|those) (limits|limitations|details|caveats)\b/, msg: 'pointer with no content ("Section 8 states its limits"): say the limit, then cite the section' },
+    ],
+  },
+  {
+    // Negation carried by the noun where a person would negate the verb. Flagged by the
+    // author of an LLM-drafted measurement paper during a line-by-line read (2026-12-07),
+    // one phrase at a time: "recorded none of it on a bridge", "events that no rule
+    // classifies", "recorded no event in any app, and neither did the companion API",
+    // "opened no tab". Anecdote grade: one document, so kept to the academic profile.
+    // Stative uses ("has no means", "found no evidence"), passives ("for which no origin
+    // was recorded") and idioms ("make no mistake") are excluded; the first draft of the
+    // last rule fired on "make no mistake" in the human baseline.
+    since: "0.10.3",
+    profile: "academic",
+    source: "author read-through of one LLM-drafted paper (2026-12-07); serious-writing R31",
+    evidence: "A",
+    screened: "2026-12-07",
+    rules: [
+      { re: /\b(record|receiv|show|carr(y|i)|contain|find|found|us|sen[dt]|keep|kept|see|saw|ha[sd]|have|get|got|tak|took|leav|left)(e|es|ed|s|ing)? none of (it|them|this|these|that|those)\b/i, msg: 'mannered negation ("recorded none of it"): negate the verb ("did not record it")' },
+      { re: /\b(that|which|whose [a-z]+|(to|in|for|on) which) no (?:(?!(?:was|were|is|are|has|had|have|been|be|can|could|will|would|did|does|need|needs|exists?|remains?)\b)[a-z]+ ){1,2}(?!(?:was|were|is|are|has|had|have|been|be|can|could|will|would|did|does|need|needs|exists?|remains?)\b)[a-z]+(?:s|ed)\b/i, msg: 'negative-subject clause ("that no rule classifies"): name the actor and negate the verb ("that the rules do not classify")' },
+      { re: /(,|\band|\bnor|;) neither (did|does|do|was|were|is|are|has|have|had|can|could|would|will) [a-z]/i, msg: 'trailing "and neither did X": join the subjects under one verb ("we saw no event for X or Y")' },
+      { re: /\b(record|open|ma[dk]e|produc|deliver|match|classif(y|i)|logg?|emit|trigger|launch|load)(e|es|ed|s|ing)? (no|nothing)\b(?! (longer|more|less|fewer|later|sooner|matter|doubt|mistake|sense|difference|secret|bones)\b)/i, msg: 'action verb with a "no" object ("recorded no event", "matched nothing"): negate the verb ("did not record an event")' },
     ],
   },
   {

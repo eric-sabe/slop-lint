@@ -27,7 +27,7 @@ Run it the first way that works. FILE stands for the path to check and PROFILE f
 
 Add `--fail-on-warn --profile PROFILE` to check a register. If none of the three runs, because the host has no Node or does not mount the skill folder, do pre-send steps 1 to 4 by reading, with references/catalogue.md open, and tell the reader the linter did not run. Never report a clean run that did not happen.
 
-This skill tracks catalogue 0.10.2. The bundled copy always matches it. For any other copy, check that `--version` prints 0.10.2 or later before relying on a clean run.
+This skill tracks catalogue 0.10.3. The bundled copy always matches it. For any other copy, check that `--version` prints 0.10.3 or later before relying on a clean run.
 
 The linter prints three kinds of line, each with its own symbol (a cross, a warning sign, an information sign):
 
@@ -167,6 +167,7 @@ Read for these. Each row gives the test to run and the fix.
 | R28 | Hedged denial | A sentence that says what is `not necessarily` true and leaves what is true to the next sentence (`A value seen on a channel did not necessarily originate on the web side.`). It corrects an assumption nobody stated. The `academic` profile warns when no reason follows in the same sentence | State the positive fact with its cases: `Some values seen on a channel come from the device: ...` |
 | R29 | Spelled-out corollary | A `therefore` sentence that restates what the previous sentence already implies (`Script behavior is therefore logged in both mechanisms` after saying the tool is installed in both). Count the `therefore`s in a section; more than two or three is a sign | Delete the restatement and keep any new fact by folding it into the sentence before. Keep `therefore` for a design decision that follows from a stated problem |
 | R30 | Self-verdict | A result followed by the writer's ruling on an objection nobody raised (`..., so shared templates do not drive the figure`, `..., so the counts are not an artifact of the matching`, `..., so the revision did not overfit`). The `academic` profile warns on the common verbs | Give the second number beside the first and stop: `27.2%, or 27.1% when each family is counted once`. The reader can see that they agree |
+| R31 | Negation on the noun | A negative carried by `no` or `none` where a person would negate the verb: `recorded none of it`, `events that no rule classifies`, `opened no tab`, `X recorded no event, and neither did Y`. The `academic` profile warns on these shapes | Name the actor and negate the verb: `did not receive it`, `that the rules do not classify`, `did not open a tab`, `we saw no event for X or Y`. Keep `no` where the verb is stative (`has no means`) or the zero is the finding |
 | R21 | Arguing with no one | `I'm not saying X, but`, `a tempting approach would be`, a rebuttal nobody asked for | Delete (commandment 5) |
 | R22 | Wrong-reader reply | The reply re-explains background the asker supplied, and the answer arrives last | Put the answer first and cut the supplied background |
 | R23 | Heading echo | The first sentence under a heading repeats the heading | Start with new content |
